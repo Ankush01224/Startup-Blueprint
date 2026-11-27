@@ -127,10 +127,12 @@ startup-blueprint/
 cd frontend && npm run build
 # Deploy dist/ to Vercel
 ```
+- Set `VITE_API_BASE_URL` to `https://startup-blueprint-2.onrender.com/api` in the Vercel project's environment variables, then redeploy.
+- For local development, copy `frontend/.env.example` to `frontend/.env`; the Vite proxy remains the default if the variable is unset.
 
 ### Backend → Render
 - Connect GitHub repo to Render
-- Set environment variables (WATSONX_API_KEY, etc.)
+- Set environment variables (WATSONX_API_KEY, etc.) and set `FRONTEND_URL` to the deployed frontend origin so browser requests pass CORS checks.
 - Build command: `pip install -r requirements.txt`
 - Start command: `uvicorn app:app --host 0.0.0.0 --port $PORT`
 
