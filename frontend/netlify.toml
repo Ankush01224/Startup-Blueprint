@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Serve index.html for the client-side routes handled by React Router.
+# Kept scoped to frontend paths so /api/* requests reach the Netlify Server.
+[[redirects]]
+  from = "/history"
+  to = "/index.html"
+  status = 200

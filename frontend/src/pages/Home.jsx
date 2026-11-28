@@ -54,7 +54,7 @@ export default function Home() {
       history.unshift({ id: Date.now(), idea, blueprint: data, createdAt: new Date().toISOString() })
       localStorage.setItem('blueprints', JSON.stringify(history.slice(0, 20)))
     } catch (err) {
-      setError(err.response?.data?.detail || 'Failed to connect to backend. Make sure the FastAPI server is running.')
+      setError(err.response?.data?.detail || 'Something went wrong while generating your blueprint. Please try again.')
     } finally {
       setLoading(false)
     }
